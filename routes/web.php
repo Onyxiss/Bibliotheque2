@@ -1,11 +1,11 @@
 <?php
 
+use App\Http\Controllers\BibliothequeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+//Chargement de la page d'accueil en utilisant le controlleur BibliothequeController via la méthode index
+Route::get('/', [BibliothequeController::class, 'index'])->name('accueil');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
